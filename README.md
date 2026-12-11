@@ -43,7 +43,7 @@ App 沒有任何廣告、分析或追蹤程式，設定與快取只儲存在你�
 
 ## 開發
 
-需要 Node.js 22 以上。
+需要 Node.js 24 以上。
 
 ```bash
 npm install
