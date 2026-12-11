@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="以新臺幣為主的匯率計算機，人民幣、美元、日圓、歐元雙向換算。零廣告、零追蹤、開源免費。" />
+    <meta name="theme-color" content="#F4F5F8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0E14" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>匯率計算機</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#results">跳到換算結果</a>
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect width="64" height="64" rx="18" fill="currentColor" />
+            <path d="M20 25h22l-6-6M44 39H22l6 6" fill="none" stroke="var(--on-accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="brand-text">
+            <h1>匯率計算機</h1>
+            <p class="status" id="status" data-state="loading">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="status-text">正在取得最新匯率…</span>
+            </p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="refresh-btn" aria-label="重新整理匯率">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" /></svg>
+          </button>
+          <button type="button" class="icon-btn" id="settings-btn" aria-label="設定" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <section class="input-card" aria-labelledby="input-label">
+          <div class="input-head">
+            <p class="input-currency" id="input-currency">
+              <span class="flag" aria-hidden="true">🇹🇼</span>
+              <span class="input-code">TWD</span>
+              <span class="input-name">新臺幣</span>
+            </p>
+            <button type="button" class="swap-btn" id="swap-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4" /></svg>
+              <span class="swap-text">對調</span>
+            </button>
+          </div>
+          <label class="visually-hidden" for="amount" id="input-label">輸入新臺幣金額</label>
+          <input
+            id="amount"
+            class="amount"
+            type="text"
+            inputmode="none"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="done"
+            placeholder="0"
+            aria-describedby="expr-result input-hint"
+          />
+          <p class="expr-result" id="expr-result"></p>
+          <p class="visually-hidden" id="input-hint">可以輸入算式，例如 1200 乘 3。</p>
+        </section>
+
+        <div class="quick" role="group" aria-label="常用金額" id="quick"></div>
+
+        <section class="results" id="results" tabindex="-1" aria-labelledby="results-title">
+          <h2 class="visually-hidden" id="results-title">換算結果</h2>
+          <ul class="currency-list" id="currency-list"></ul>
+          <p class="section-hint" id="results-hint">點選貨幣即可改用該貨幣輸入</p>
+        </section>
+
+        <p class="bank-note">
+          國際中間價僅供參考，實際換匯金額請以銀行牌告為準。
+          <a id="bot-link" href="https://rate.bot.com.tw/xrt?Lang=zh-TW" target="_blank" rel="noopener noreferrer">
+            查看臺灣銀行牌告匯率<span class="visually-hidden">（另開視窗）</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+          </a>
+        </p>
+      </main>
+
+      <section class="keypad" id="keypad" aria-label="計算鍵盤"></section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="visually-hidden" id="announcer" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog class="sheet" id="detail-dialog" aria-labelledby="detail-title">
+      <div class="sheet-inner">
+        <div class="sheet-head">
+          <h2 id="detail-title"></h2>
+          <button type="button" class="icon-btn" data-close aria-label="關閉">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <div id="detail-body"></div>
+      </div>
+    </dialog>
+
+    <dialog class="sheet" id="settings-dialog" aria-labelledby="settings-title">
+      <div class="sheet-inner">
+        <div class="sheet-head">
+          <h2 id="settings-title">設定</h2>
+          <button type="button" class="icon-btn" data-close aria-label="關閉">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <div id="settings-body"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
