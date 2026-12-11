@@ -3,6 +3,7 @@
 匯率計算機是以新臺幣為主的匯率換算工具，可以把新臺幣換算成人民幣、美元、日圓與歐元，也能反過來把外幣換回新臺幣。網頁版與 Android App 共用同一份程式碼，沒有廣告、不追蹤、不收集任何個人資料，以 MIT 授權開放原始碼。
 
 - 網頁版：<https://ivantw829.github.io/exchange-rate-calculator/>
+- 專案介紹：<https://ivantw829.github.io/exchange-rate-calculator/about/>
 - Android APK 下載：[GitHub Releases](https://github.com/ivantw829/exchange-rate-calculator/releases/latest)
 
 <p>
@@ -18,11 +19,12 @@
 - 常用金額一鍵帶入，貨幣順序可以自訂，App 會記住上次輸入的金額與幣別。
 - 每種貨幣都有詳情面板，顯示單位匯率、近 30 日走勢圖與每日數據表，換算結果可以一鍵複製。
 - 離線時會顯示上次取得的匯率並標示資料時間，網頁版也能安裝成 PWA。
-- 淺色、深色兩種主題，預設跟隨系統設定。
+- 淺色、深色兩種主題，預設跟隨系統設定；色系可以在石墨灰（預設）、藍、紫、玫瑰、琥珀之間切換。
+- Android 版開啟時會到 GitHub 檢查新版本，有新版時在畫面上方提醒並提供 APK 下載連結，也可以在設定裡手動檢查或關閉這項功能。
 
 ## 無障礙設計
 
-介面以 WCAG 2.2 AA 為目標設計，每次修改都會用 axe-core 自動檢測淺色、深色主題與各個面板。
+介面以 WCAG 2.2 AA 為目標設計，每次修改都會用 axe-core 自動檢測淺色、深色主題、每一種色系與各個面板。
 
 - 螢幕閱讀器（TalkBack、VoiceOver）會念出完整的換算結果，計算鍵盤的運算子念成「加、減、乘、除」，輸入停頓後才播報結果，不會每按一鍵就打斷。
 - 所有功能都能只用鍵盤操作，焦點框清楚，面板可以用 Esc 關閉，關閉後焦點會回到原本的位置。
@@ -39,7 +41,7 @@
 
 ## 隱私
 
-App 沒有任何廣告、分析或追蹤程式，設定與快取只儲存在你的裝置上，只會連線到上述兩個匯率來源。Android 版只要求網路與震動（按鍵回饋）兩項權限，兩者都不需要另外授權。
+App 沒有任何廣告、分析或追蹤程式，設定與快取只儲存在你的裝置上，只會連線到上述兩個匯率來源。Android 版另外會連到 GitHub API（api.github.com）檢查新版本，最多每 12 小時一次，不會傳送任何個人資料，可以在設定中關閉。Android 版只要求網路與震動（按鍵回饋）兩項權限，兩者都不需要另外授權。
 
 ## 開發
 
@@ -79,7 +81,7 @@ keyPassword=...
 - `deploy-pages.yml`：推送到 `main` 時部署網頁版到 GitHub Pages。
 - `android-release.yml`：推送 `v*` 標籤（例如 `v1.0.1`）時建置已簽章的 APK，並附加到 GitHub Release。需要在倉庫的 Secrets 設定 `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS` 與 `ANDROID_KEY_PASSWORD`。
 
-發新版時，先修改 `package.json` 的 `version`，Android 的 versionName 與 versionCode 會自動跟著更新。
+發新版時，先修改 `package.json` 的 `version`，Android 的 versionName 與 versionCode 會自動跟著更新。推送對應的 `v*` 標籤後，已安裝的 App 會在下次開啟時偵測到 GitHub Release 上的新版本並提醒使用者更新。
 
 ## 贊助
 

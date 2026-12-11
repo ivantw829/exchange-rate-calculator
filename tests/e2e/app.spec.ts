@@ -87,6 +87,21 @@ test('設定：切換深色主題', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
+test('設定：切換色系並在重新開啟後保留', async ({ page }) => {
+  await expect(page.locator('html')).toHaveAttribute('data-accent', 'graphite');
+  await page.getByRole('button', { name: '設定' }).click();
+  await page.getByRole('radio', { name: '紫' }).check();
+  await expect(page.locator('html')).toHaveAttribute('data-accent', 'purple');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-accent', 'purple');
+});
+
+test('網頁版不檢查 GitHub 更新', async ({ page }) => {
+  await page.getByRole('button', { name: '設定' }).click();
+  await expect(page.getByRole('button', { name: '檢查更新' })).toHaveCount(0);
+  await expect(page.locator('#update-banner')).toBeHidden();
+});
+
 test('離線時顯示上次的資料', async ({ page }) => {
   await expect(row(page, 'USD')).toHaveText('31.25');
   await page.unrouteAll();

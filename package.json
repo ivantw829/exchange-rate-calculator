@@ -1,7 +1,7 @@
 {
   "name": "exchange-rate-calculator",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "以新臺幣為主的匯率計算機：人民幣、美元、日圓、歐元即時換算。零廣告、零追蹤、無障礙設計。",
   "license": "MIT",
   "type": "module",

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>匯率計算機｜專案介紹</title>
+    <meta name="description" content="以新臺幣為主的匯率計算機，美元、日圓、人民幣、歐元雙向換算，內建計算鍵盤與近 30 日走勢。零廣告、零追蹤、無障礙設計，網頁版與 Android App 開源免費。" />
+    <meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F0F11" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://ivantw829.github.io/exchange-rate-calculator/about/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="匯率計算機" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:url" content="https://ivantw829.github.io/exchange-rate-calculator/about/" />
+    <meta property="og:title" content="匯率計算機：新臺幣與美元、日圓、人民幣、歐元即時換算" />
+    <meta property="og:description" content="內建計算鍵盤、雙向換算、近 30 日走勢。零廣告、零追蹤、無障礙設計，網頁版與 Android App 開源免費。" />
+    <meta property="og:image" content="https://ivantw829.github.io/exchange-rate-calculator/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="匯率計算機：以新臺幣為主，美元、日圓、人民幣、歐元即時雙向換算。零廣告、零追蹤、無障礙、開源免費。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "匯率計算機",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web, Android",
+        "inLanguage": "zh-Hant-TW",
+        "url": "https://ivantw829.github.io/exchange-rate-calculator/",
+        "image": "https://ivantw829.github.io/exchange-rate-calculator/og-image.png",
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+        "author": { "@type": "Person", "name": "賴奕帆", "url": "https://me.asdtw.org/" }
+      }
+    </script>
+    <link rel="stylesheet" href="/src/styles/about.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要內容</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="logo" href="../">
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect width="64" height="64" rx="18" fill="currentColor" />
+            <path d="M20 25h22l-6-6M44 39H22l6 6" fill="none" stroke="var(--on-accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>匯率計算機</span>
+        </a>
+        <nav aria-label="頁面導覽">
+          <ul class="nav-list">
+            <li><a href="#features">功能</a></li>
+            <li><a href="#a11y">無障礙</a></li>
+            <li><a href="#data">資料與隱私</a></li>
+            <li><a href="#download">下載</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-inner">
+          <div class="hero-text">
+            <p class="eyebrow">開源免費・網頁版＋Android App</p>
+            <h1 id="hero-title">以<em>新臺幣</em>為主的<br />匯率計算機</h1>
+            <p class="lead">美元、日圓、人民幣、歐元雙向換算，內建計算鍵盤可以直接輸入算式。沒有廣告、不追蹤，從一開始就為螢幕閱讀器與鍵盤操作而設計。</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="../">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                立即線上使用
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/ivantw829/exchange-rate-calculator/releases/latest">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v12M6 10l6 6 6-6M5 20h14" /></svg>
+                下載 Android APK
+              </a>
+            </div>
+            <ul class="pills" aria-label="特色">
+              <li>零廣告</li>
+              <li>零追蹤</li>
+              <li>WCAG 2.2 AA</li>
+              <li>MIT 開源</li>
+            </ul>
+          </div>
+          <div class="hero-shots">
+            <figure class="phone phone-back">
+              <img src="/about/dark.webp" width="540" height="1099" alt="深色模式主畫面" />
+            </figure>
+            <figure class="phone phone-front">
+              <img src="/about/light.webp" width="540" height="1099" alt="淺色模式主畫面：輸入 1,000 新臺幣，下方列出 30.24 美元、4,880 日圓、202.21 人民幣、27.92 歐元，以及計算鍵盤" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <h2 id="features-title">功能</h2>
+          <p class="section-lead">打開就能算，不用切換分頁、也不用先選幣別。</p>
+          <ul class="cards">
+            <li class="card">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4" /></svg></span>
+              <h3>雙向換算</h3>
+              <p>點任何一種貨幣就改用它輸入，其他幣別即時重算。「對調」按鈕可以在新臺幣與上次用的外幣之間切換。</p>
+            </li>
+            <li class="card">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" /></svg></span>
+              <h3>內建計算鍵盤</h3>
+              <p>可以直接輸入 <span class="num">1200×3</span> 這類算式，也支援實體鍵盤與貼上金額，常用金額一鍵帶入。</p>
+            </li>
+            <li class="card">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9" /><path d="M15 6h5v5" /></svg></span>
+              <h3>近 30 日走勢</h3>
+              <p>每種貨幣都有詳情面板，列出單位匯率、走勢圖與每日數據表，換算結果可以一鍵複製。</p>
+            </li>
+            <li class="card">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7M21 12a9 9 0 0 1-15 6.7" /><path d="M18 2v4h-4M6 22v-4h4" /></svg></span>
+              <h3>離線也能用</h3>
+              <p>連不上網時顯示上次取得的匯率並標示資料時間。網頁版可以安裝成 PWA，像 App 一樣從主畫面開啟。</p>
+            </li>
+            <li class="card">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg></span>
+              <h3>淺色與深色</h3>
+              <p>預設跟隨系統設定，也可以在設定中手動切換，深色模式一樣維持足夠的文字對比。</p>
+            </li>
+            <li class="card">
+              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg></span>
+              <h3>依你的習慣排列</h3>
+              <p>貨幣順序可以自訂，App 會記住上次輸入的金額與幣別，下次打開直接接著算。</p>
+            </li>
+          </ul>
+
+          <figure class="detail-shot">
+            <div class="phone">
+              <img src="/about/detail.webp" width="540" height="1099" loading="lazy" alt="美元詳情面板，顯示單位匯率與近 30 日走勢圖" />
+            </div>
+            <figcaption>
+              <h3>每種貨幣都看得到走勢</h3>
+              <p>點一下貨幣右側的箭頭，就能看到近 30 日的匯率變化。漲跌除了顏色，也用 ▲▼ 與文字標示，色弱與螢幕閱讀器使用者一樣看得懂。</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="a11y" aria-labelledby="a11y-title">
+        <div class="wrap">
+          <h2 id="a11y-title">無障礙設計</h2>
+          <p class="section-lead">以 WCAG 2.2 AA 為目標，每次修改都用 axe-core 自動檢測淺色、深色主題與每個面板。</p>
+          <ul class="checklist">
+            <li><strong>螢幕閱讀器</strong>TalkBack、VoiceOver 會念出完整的換算結果，運算子念成「加、減、乘、除」，輸入停頓後才播報，不會每按一鍵就打斷。</li>
+            <li><strong>只用鍵盤</strong>所有功能都能用鍵盤操作，焦點框清楚，面板可以用 Esc 關閉，焦點會回到原本的位置。</li>
+            <li><strong>看得清楚</strong>文字對比至少 4.5:1，觸控目標至少 48 dp，跟隨系統字型大小，網頁放大到 200% 也不需要水平捲動。</li>
+            <li><strong>減少干擾</strong>可以關閉動畫，也支援系統的「減少動態效果」設定與 Windows 高對比模式。</li>
+            <li><strong>換成系統鍵盤</strong>設定中可以隱藏計算鍵盤，改用手機內建的數字鍵盤或輔助輸入工具。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="data" aria-labelledby="data-title">
+        <div class="wrap two-col">
+          <div>
+            <h2 id="data-title">匯率資料</h2>
+            <p>換算使用國際中間價，主要來源是 ExchangeRate-API 的免金鑰端點，連不上時改用 fawazahmed0/exchange-api。兩個來源大約每天更新一次，畫面上會標示資料時間。</p>
+            <p>中間價是銀行買入價與賣出價的中間值，實際換匯會有價差，金額請以銀行牌告為準。App 裡也附上<a href="https://rate.bot.com.tw/xrt?Lang=zh-TW">臺灣銀行牌告匯率</a>的連結。</p>
+          </div>
+          <div>
+            <h2>隱私</h2>
+            <p>沒有任何廣告、分析或追蹤程式，設定與快取只存在你的裝置上，只會連線到上述兩個匯率來源。</p>
+            <p>Android 版只要求網路與震動（按鍵回饋）兩項權限，兩者都不需要另外授權。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-cta" id="download" aria-labelledby="download-title">
+        <div class="wrap">
+          <h2 id="download-title">開始使用</h2>
+          <ul class="get">
+            <li class="get-card">
+              <h3>網頁版</h3>
+              <p>不用安裝，手機、電腦都能開，也可以加到主畫面。</p>
+              <a class="btn btn-primary" href="../">線上使用</a>
+            </li>
+            <li class="get-card">
+              <h3>Android App</h3>
+              <p>從 GitHub Releases 下載已簽章的 APK，安裝後即可使用。</p>
+              <a class="btn btn-secondary" href="https://github.com/ivantw829/exchange-rate-calculator/releases/latest">下載 APK</a>
+            </li>
+            <li class="get-card">
+              <h3>原始碼</h3>
+              <p>以 MIT 授權開放，歡迎回報問題或提出改進建議。</p>
+              <a class="btn btn-secondary" href="https://github.com/ivantw829/exchange-rate-calculator">在 GitHub 查看</a>
+            </li>
+          </ul>
+          <div class="sponsor">
+            <p>這個 App 免費、沒有廣告。如果它幫上了你的忙，歡迎贊助作者，支持持續維護。</p>
+            <a class="btn btn-primary" href="https://me.asdtw.org/sponsor">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+              贊助作者
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>由 <a href="https://me.asdtw.org/">賴奕帆</a> 開發・<a href="https://github.com/ivantw829/exchange-rate-calculator/blob/main/LICENSE">MIT 授權</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -16,3 +16,4 @@ android/app/release/
 *.keystore
 keystore.properties
 .claude/
+scripts/og/*.png

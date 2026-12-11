@@ -4,11 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="以新臺幣為主的匯率計算機，人民幣、美元、日圓、歐元雙向換算。零廣告、零追蹤、開源免費。" />
-    <meta name="theme-color" content="#F4F5F8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B0E14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5F5F5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F0F11" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://ivantw829.github.io/exchange-rate-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="匯率計算機" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:url" content="https://ivantw829.github.io/exchange-rate-calculator/" />
+    <meta property="og:title" content="匯率計算機：新臺幣與美元、日圓、人民幣、歐元即時換算" />
+    <meta property="og:description" content="以新臺幣為主的匯率計算機，內建計算鍵盤、雙向換算、近 30 日走勢。零廣告、零追蹤、無障礙設計，網頁版與 Android App 開源免費。" />
+    <meta property="og:image" content="https://ivantw829.github.io/exchange-rate-calculator/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="匯率計算機：以新臺幣為主，美元、日圓、人民幣、歐元即時雙向換算。零廣告、零追蹤、無障礙、開源免費。" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>匯率計算機</title>
   </head>
   <body>
@@ -39,6 +51,17 @@
       </header>
 
       <main class="main" id="main">
+        <aside class="update-banner" id="update-banner" aria-labelledby="update-text" hidden>
+          <svg class="update-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+          <p class="update-text" id="update-text"></p>
+          <a class="btn btn-primary update-download" id="update-download" href="#" target="_blank" rel="noopener noreferrer">
+            下載<span class="visually-hidden">新版 APK（另開視窗）</span>
+          </a>
+          <button type="button" class="icon-btn" id="update-dismiss" aria-label="關閉更新提醒，這個版本不再提醒">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </aside>
+
         <section class="input-card" aria-labelledby="input-label">
           <div class="input-head">
             <p class="input-currency" id="input-currency">

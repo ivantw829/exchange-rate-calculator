@@ -35,6 +35,26 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
+for (const scheme of ['light', 'dark'] as const) {
+  test(`${scheme === 'light' ? '淺色' : '深色'}：每種色系的設定面板與主畫面零違規`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('./');
+    await expect(page.locator('#status')).toHaveAttribute('data-state', 'ok');
+    await page.getByRole('button', { name: '設定' }).click();
+    for (const name of ['石墨灰', '藍', '紫', '玫瑰', '琥珀']) {
+      await page.getByRole('radio', { name, exact: true }).check();
+      const { violations } = await scan(page);
+      expect(violations, `${name}：${JSON.stringify(violations, null, 2)}`).toEqual([]);
+    }
+    await page.keyboard.press('Escape');
+    for (const id of ['graphite', 'blue', 'purple', 'rose', 'amber']) {
+      await page.evaluate((a) => (document.documentElement.dataset.accent = a), id);
+      const { violations } = await scan(page);
+      expect(violations, `${id} 主畫面：${JSON.stringify(violations, null, 2)}`).toEqual([]);
+    }
+  });
+}
+
 test('放大 200% 時不需要水平捲動', async ({ page }) => {
   await page.setViewportSize({ width: 206, height: 458 }); // 412 寬的手機放大 200%
   await page.goto('./');

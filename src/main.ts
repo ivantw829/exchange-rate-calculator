@@ -5,7 +5,8 @@ import { convert, formatExpression, formatMoney, formatRate, toEditable, twdPerU
 import { fetchLatest, type RateSnapshot } from './rates/providers';
 import { loadCachedRates, saveCachedRates } from './rates/cache';
 import { loadHistory } from './rates/history';
-import { loadSession, loadSettings, saveSession, saveSettings, type Session, type Settings, type ThemePref } from './settings';
+import { ACCENTS, loadSession, loadSettings, saveSession, saveSettings, type AccentPref, type Session, type Settings, type ThemePref } from './settings';
+import { checkForUpdate, dismissVersion, isDismissed, RELEASES_PAGE, type CheckResult } from './update';
 import { announce, resetAnnouncement } from './a11y/announcer';
 import { copyText, handleBackButton, openExternal, syncStatusBar, tapFeedback } from './native';
 import { isNative } from './platform';
@@ -21,6 +22,9 @@ let status: Status = 'loading';
 let fresh = false;
 let refreshing = false;
 let listKey = '';
+/** 最近一次檢查更新的結果；null 表示還沒檢查 */
+let updateResult: CheckResult | null = null;
+let checkingUpdate = false;
 
 const els = {
   amount: $<HTMLInputElement>('amount'),
@@ -42,6 +46,10 @@ const els = {
   settingsDialog: $<HTMLDialogElement>('settings-dialog'),
   settingsBody: $('settings-body'),
   botLink: $<HTMLAnchorElement>('bot-link'),
+  updateBanner: $('update-banner'),
+  updateText: $('update-text'),
+  updateDownload: $<HTMLAnchorElement>('update-download'),
+  updateDismiss: $<HTMLButtonElement>('update-dismiss'),
 };
 
 /* ---------------- 換算 ---------------- */
@@ -510,6 +518,75 @@ function openDetail(code: CurrencyCode): void {
     });
 }
 
+/* ---------------- 檢查更新 ---------------- */
+
+/** 原生 App 才需要自己檢查更新；網頁版由 Service Worker 自動更新。e2e 測試可用旗標強制開啟 */
+const updatesSupported = () => isNative() || (window as { __E2E_UPDATES__?: boolean }).__E2E_UPDATES__ === true;
+
+function updateSection(): string {
+  let line = '';
+  if (checkingUpdate) line = '正在檢查新版本…';
+  else if (updateResult?.status === 'update')
+    line = `有新版本 ${esc(updateResult.info.version)}。<a href="${esc(updateResult.info.url)}" target="_blank" rel="noopener noreferrer">下載新版<span class="visually-hidden">（另開視窗）</span></a>`;
+  else if (updateResult?.status === 'latest') line = '已是最新版本。';
+  else if (updateResult?.status === 'error') line = '無法連線到 GitHub，請稍後再試。';
+  return `
+      <div class="update-check">
+        <p class="muted" id="update-line">${line}</p>
+        <button type="button" class="btn btn-secondary" data-check-update ${checkingUpdate ? 'disabled' : ''}>檢查更新</button>
+        <p><a href="${RELEASES_PAGE}" target="_blank" rel="noopener noreferrer">查看所有版本與更新說明<span class="visually-hidden">（另開視窗）</span></a></p>
+      </div>`;
+}
+
+async function showUpdateBanner(): Promise<void> {
+  if (updateResult?.status !== 'update') return;
+  const { version, url } = updateResult.info;
+  if (await isDismissed(version)) return;
+  els.updateText.textContent = `有新版本 ${version}`;
+  els.updateDownload.href = url;
+  els.updateBanner.hidden = false;
+  announce(`有新版本 ${version} 可以下載`, 1500);
+}
+
+async function autoCheckUpdate(): Promise<void> {
+  if (!updatesSupported() || !settings.checkUpdates) return;
+  updateResult = await checkForUpdate(__APP_VERSION__);
+  await showUpdateBanner();
+}
+
+async function manualCheckUpdate(): Promise<void> {
+  if (checkingUpdate) return;
+  checkingUpdate = true;
+  refreshUpdateSection();
+  updateResult = await checkForUpdate(__APP_VERSION__, true);
+  checkingUpdate = false;
+  refreshUpdateSection();
+  const msg =
+    updateResult.status === 'update'
+      ? `有新版本 ${updateResult.info.version}`
+      : updateResult.status === 'latest'
+        ? '已是最新版本'
+        : '無法連線到 GitHub，請稍後再試';
+  toast(msg);
+  announce(msg);
+  els.settingsBody.querySelector<HTMLButtonElement>('[data-check-update]')?.focus();
+}
+
+/** 只重畫設定頁的更新區塊，不打斷其他區塊的焦點 */
+function refreshUpdateSection(): void {
+  const box = els.settingsBody.querySelector('.update-check');
+  if (box) box.outerHTML = updateSection();
+}
+
+function bindUpdateBanner(): void {
+  els.updateDismiss.addEventListener('click', () => {
+    if (updateResult?.status === 'update') void dismissVersion(updateResult.info.version);
+    els.updateBanner.hidden = true;
+    announce('已關閉更新提醒，可以在設定裡再次檢查更新');
+    els.settingsBtn.focus();
+  });
+}
+
 /* ---------------- 設定面板 ---------------- */
 
 function renderSettings(): void {
@@ -519,6 +596,12 @@ function renderSettings(): void {
     <label class="switch-row">
       <span class="switch-text"><span>${title}</span><small>${desc}</small></span>
       <input type="checkbox" class="switch" role="switch" name="${name}" ${settings[name] ? 'checked' : ''} />
+    </label>`;
+  const accentOpt = (a: (typeof ACCENTS)[number]) => `
+    <label class="swatch">
+      <input type="radio" name="accent" value="${a.id}" ${settings.accent === a.id ? 'checked' : ''} />
+      <span class="swatch-dot" style="--swatch: ${a.swatch}" aria-hidden="true"></span>
+      <span class="swatch-label">${a.label}</span>
     </label>`;
   const order = settings.order
     .map((code, i) => {
@@ -539,12 +622,17 @@ function renderSettings(): void {
         <legend>外觀</legend>
         <div class="segmented">${themeOpt('system', '跟隨系統')}${themeOpt('light', '淺色')}${themeOpt('dark', '深色')}</div>
       </fieldset>
+      <fieldset class="option-group">
+        <legend>色系</legend>
+        <div class="swatches">${ACCENTS.map(accentOpt).join('')}</div>
+      </fieldset>
     </section>
     <section>
       <h3>使用方式</h3>
       ${sw('reduceMotion', '減少動態效果', '關閉動畫與轉場效果')}
       ${sw('systemKeyboard', '使用系統鍵盤', '隱藏計算鍵盤，改用手機內建的數字鍵盤')}
       ${isNative() ? sw('haptics', '按鍵震動', '按下計算鍵盤時輕微震動') : ''}
+      ${updatesSupported() ? sw('checkUpdates', '自動檢查更新', '開啟 App 時到 GitHub 查看有沒有新版本') : ''}
     </section>
     <section aria-labelledby="order-title">
       <h3 id="order-title">貨幣順序</h3>
@@ -553,8 +641,9 @@ function renderSettings(): void {
     <section class="about" aria-labelledby="about-title">
       <h3 id="about-title">關於</h3>
       <p class="muted">匯率資料：國際中間價，來源為 ExchangeRate-API（open.er-api.com），備援來源為 fawazahmed0/exchange-api，大約每天更新一次。${snapshot ? `目前資料來自 ${esc(snapshot.provider)}。` : ''}換匯請以銀行實際牌告為準。</p>
-      <p class="muted">隱私：沒有廣告、不追蹤、不收集任何個人資料。設定只儲存在你的裝置上，只會連線到上述匯率來源。</p>
+      <p class="muted">隱私：沒有廣告、不追蹤、不收集任何個人資料。設定只儲存在你的裝置上，只會連線到上述匯率來源${updatesSupported() ? '，以及到 GitHub 檢查新版本（可在上方關閉）' : ''}。</p>
       <p class="muted">版本 ${__APP_VERSION__}・MIT 授權開放原始碼</p>
+      ${updatesSupported() ? updateSection() : ''}
       <p><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" data-external>在 GitHub 查看原始碼<span class="visually-hidden">（另開視窗）</span></a></p>
       <div class="sponsor">
         <p>這個 App 免費、沒有廣告。如果它幫上了你的忙，歡迎贊助作者，支持持續維護。</p>
@@ -575,12 +664,17 @@ function bindSettings(): void {
   els.settingsBody.addEventListener('change', (e) => {
     const t = e.target as HTMLInputElement;
     if (t.name === 'theme') settings.theme = t.value as ThemePref;
-    else if (t.name === 'reduceMotion' || t.name === 'systemKeyboard' || t.name === 'haptics') settings[t.name] = t.checked;
+    else if (t.name === 'accent') {
+      settings.accent = t.value as AccentPref;
+      announce(`已換成${ACCENTS.find((a) => a.id === settings.accent)!.label}色系`);
+    } else if (t.name === 'reduceMotion' || t.name === 'systemKeyboard' || t.name === 'haptics' || t.name === 'checkUpdates')
+      settings[t.name] = t.checked;
     applySettings();
     void saveSettings(settings);
   });
 
   els.settingsBody.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-check-update]')) return void manualCheckUpdate();
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-move]');
     if (!btn) return;
     const code = btn.closest<HTMLElement>('li')!.dataset.code as CurrencyCode;
@@ -609,10 +703,11 @@ function applySettings(): void {
   const dark = settings.theme === 'dark' || (settings.theme === 'system' && darkQuery.matches);
   const root = document.documentElement;
   root.dataset.theme = dark ? 'dark' : 'light';
+  root.dataset.accent = settings.accent;
   if (settings.reduceMotion) root.dataset.reduceMotion = '';
   else delete root.dataset.reduceMotion;
 
-  const bg = dark ? '#0B0E14' : '#F4F5F8';
+  const bg = dark ? '#0F0F11' : '#F5F5F5';
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
   const meta = document.createElement('meta');
   meta.name = 'theme-color';
@@ -664,6 +759,7 @@ async function init(): Promise<void> {
   buildQuick();
   bindInput();
   bindSettings();
+  bindUpdateBanner();
   setupDialog(els.detail);
   setupDialog(els.settingsDialog);
   applySettings();
@@ -709,6 +805,7 @@ async function init(): Promise<void> {
   await refresh(false);
   if (snapshot && status === 'offline' && navigator.onLine) status = freshness(snapshot);
   render();
+  void autoCheckUpdate();
 }
 
 void init();
