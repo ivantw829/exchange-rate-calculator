@@ -1,4 +1,4 @@
-// 以目前的網頁介面拍攝介紹頁與分享圖用的截圖，輸出到 public/about/*.webp
+// 以目前的網頁介面拍攝截圖：介紹頁 public/about/*.webp、README 用的 docs/screenshots/*.png 與分享圖素材
 // 用法：node scripts/make-screenshots.mjs（使用固定的示範匯率，不連網）
 import { createServer } from 'vite';
 import { chromium, devices } from '@playwright/test';
@@ -9,6 +9,7 @@ import { mkdirSync } from 'node:fs';
 const RATES = { USD: 0.030237, JPY: 4.8803, CNY: 0.20221, EUR: 0.027924 };
 const OUT = 'public/about';
 mkdirSync(OUT, { recursive: true });
+mkdirSync('docs/screenshots', { recursive: true });
 
 const server = await createServer({ server: { port: 5199, strictPort: true }, logLevel: 'error' });
 await server.listen();
@@ -45,6 +46,7 @@ async function shoot(name, { theme, detail = false }) {
   const buf = await page.screenshot();
   await sharp(buf).resize(540).webp({ quality: 88 }).toFile(`${OUT}/${name}.webp`);
   await sharp(buf).resize(540).png().toFile(`scripts/og/${name}.png`);
+  await sharp(buf).resize(540).png({ compressionLevel: 9 }).toFile(`docs/screenshots/${name}.png`);
   await ctx.close();
   console.log('shot', name);
 }
