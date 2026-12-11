@@ -22,7 +22,8 @@ jobs:
           distribution: zulu
           java-version: 21
           cache: gradle
-      - uses: android-actions/setup-android@v3
+      # GitHub 的 ubuntu 映像已內建 Android SDK（ANDROID_HOME），缺的平台版本由 Gradle 自動下載
+      - run: echo "ANDROID_HOME=$ANDROID_HOME"
 
       - run: npm ci
       - run: npm run android:sync
